@@ -50,7 +50,7 @@
   }
 
   .calendar__title {
-    @apply text-[1.9rem] font-bold leading-none m-0 text-[var(--color-text)];
+    @apply text-[1.9rem] font-bold leading-[1.5] m-0 text-[var(--color-text)];
 
   }
 
@@ -68,15 +68,16 @@
 
   /* 일자 버튼 — 4×4 정사각 */
   .calendar__day {
-    @apply w-[4rem] h-[4rem] inline-flex items-center justify-center bg-transparent rounded-full text-[var(--color-text)] text-[1.7rem] leading-none cursor-pointer border border-transparent [transition:background-color_0.15s_ease-in-out,_color_0.15s_ease-in-out];
+    @apply w-[4rem] h-[4rem] inline-flex items-center justify-center bg-transparent rounded-full text-[var(--color-text)] text-[1.7rem] leading-[1.5] cursor-pointer border border-transparent [transition:background-color_0.15s_ease-in-out,_color_0.15s_ease-in-out];
   }
 
   .calendar__day:hover:not(:disabled):not([aria-selected="true"]) {
     @apply bg-[var(--color-bg-subtler)];
   }
 
-  /* 오늘 */
-  .calendar__day--today {
+  /* 오늘 — aria-current="date"로 그린다(R-17). --today는 이미 납품한 마크업을 위한 별칭 */
+  .calendar__day--today,
+  .calendar__day[aria-current="date"] {
     @apply border-[var(--color-primary)] text-[var(--color-primary)] font-bold;
   }
 

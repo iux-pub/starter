@@ -38,7 +38,7 @@
 
   /* 단계 번호 원 */
   .step-indicator__num {
-    @apply shrink-0 w-[3.2rem] h-[3.2rem] inline-flex items-center justify-center rounded-full bg-[var(--color-bg)] text-[var(--color-text-subtle)] font-bold leading-none [border:2px_solid_var(--color-border-control)];
+    @apply shrink-0 w-[3.2rem] h-[3.2rem] inline-flex items-center justify-center rounded-full bg-[var(--color-bg)] text-[var(--color-text-subtle)] font-bold leading-[1.5] [border:2px_solid_var(--color-border-control)];
   }
 
   .step-indicator__label {
@@ -58,12 +58,14 @@
     @apply bg-[var(--color-primary)];
   }
 
-  /* 현재 단계 */
-  .step-indicator__item--current {
+  /* 현재 단계 — aria-current="step"으로 그린다(R-17). --current는 이미 납품한 마크업을 위한 별칭 */
+  .step-indicator__item--current,
+  .step-indicator__item[aria-current="step"] {
     @apply text-[var(--color-primary)];
   }
 
-  .step-indicator__item--current .step-indicator__num {
+  .step-indicator__item--current .step-indicator__num,
+  .step-indicator__item[aria-current="step"] .step-indicator__num {
     @apply border-[var(--color-primary)] text-[var(--color-primary)] bg-[var(--color-surface-primary-subtler)];
   }
 }
