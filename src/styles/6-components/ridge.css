@@ -9,24 +9,27 @@
  *   기본값은 짙은 면(primary-90) 색이다 — 아랫면이 다른 색이면 부모에서 네 값을 그 면의 토큰으로 바꾼다.
  *   모양은 프로젝트마다 대상의 지형·사물에서 온 선으로 바꾼다(블록 메타데이터의 변형 축 참고).
  *   블록 예외(contracts/block-exceptions.json): 인라인 svg(R-27) — 아이콘이 아니라 면 전환 그림이다.
- * 레이어 밖에 둔다 — scene과 같은 층.
+ * @layer components 안에 둔다 — 카탈로그 부품보다 뒤에 불러와 같은 레이어에서 덮어쓰고, 5-objects(components.objects 하위 레이어)보다 위라 섹션 여백·면 색도 덮어쓴다(2026-11-30 레이어 정리 — 전에는 5-objects가 레이어 밖이라 이 파일도 밖에 두었다).
  */
-.ridge {
-  @apply absolute inset-x-0 bottom-0 block w-full max-w-none h-[var(--ridge-h,8rem)] pointer-events-none;
-}
 
-.ridge__ground {
-  fill: var(--ridge-ground, var(--color-primary-90));
-}
+@layer components {
+  .ridge {
+    @apply absolute inset-x-0 bottom-0 block w-full max-w-none h-[var(--ridge-h,8rem)] pointer-events-none;
+  }
 
-.ridge__slope {
-  fill: var(--ridge-slope, var(--color-primary-80));
-}
+  .ridge__ground {
+    fill: var(--ridge-ground, var(--color-primary-90));
+  }
 
-.ridge__slope-far {
-  fill: var(--ridge-far, color-mix(in srgb, var(--color-primary-80) 55%, var(--color-primary-70)));
-}
+  .ridge__slope {
+    fill: var(--ridge-slope, var(--color-primary-80));
+  }
 
-.ridge__slope-near {
-  fill: var(--ridge-near, color-mix(in srgb, var(--color-primary-90) 50%, var(--color-primary-80)));
+  .ridge__slope-far {
+    fill: var(--ridge-far, color-mix(in srgb, var(--color-primary-80) 55%, var(--color-primary-70)));
+  }
+
+  .ridge__slope-near {
+    fill: var(--ridge-near, color-mix(in srgb, var(--color-primary-90) 50%, var(--color-primary-80)));
+  }
 }

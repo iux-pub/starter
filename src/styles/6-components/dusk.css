@@ -14,45 +14,48 @@
  *   --oreum-h: 바닥 오름 띠 높이. 본문 바닥 여백을 이 값으로 계산한다.
  *   --dusk-surface: 사진 위쪽이 녹아드는 색(기본 primary-90). 윗면의 색과 같게 둔다.
  *   마스크의 그라데이션은 색이 아니라 투명도다(검정 = 보임).
- * 레이어 밖에 둔다 — field-shore와 같은 층.
+ * @layer components 안에 둔다 — 카탈로그 부품보다 뒤에 불러와 같은 레이어에서 덮어쓰고, 5-objects(components.objects 하위 레이어)보다 위라 섹션 여백·면 색도 덮어쓴다(2026-11-30 레이어 정리 — 전에는 5-objects가 레이어 밖이라 이 파일도 밖에 두었다).
  */
-.dusk {
-  --oreum-h: clamp(6.4rem, 11vw, 16rem);
 
-  @apply relative flex items-end overflow-hidden bg-[var(--dusk-surface,var(--color-primary-90))] text-[var(--color-gray-0)];
+@layer components {
+  .dusk {
+    --oreum-h: clamp(6.4rem, 11vw, 16rem);
 
-  min-height: clamp(48rem, 50vw, 72rem);
-}
+    @apply relative flex items-end overflow-hidden bg-[var(--dusk-surface,var(--color-primary-90))] text-[var(--color-gray-0)];
 
-.dusk__photo {
-  @apply absolute inset-0 w-full h-full max-w-none object-cover [object-position:68%_50%];
+    min-height: clamp(48rem, 50vw, 72rem);
+  }
 
-  mask-image: linear-gradient(180deg, transparent 0%, black 42%);
-}
+  .dusk__photo {
+    @apply absolute inset-0 w-full h-full max-w-none object-cover [object-position:68%_50%];
 
-/* 제목 자리(아래 왼쪽)를 눌러 주는 스크림 — 검정 알파 토큰만 쓴다 */
-.dusk__veil {
-  @apply absolute inset-0 pointer-events-none;
+    mask-image: linear-gradient(180deg, transparent 0%, black 42%);
+  }
 
-  background: linear-gradient(0deg, var(--color-alpha-black-75) 0%, transparent 70%);
-}
+  /* 제목 자리(아래 왼쪽)를 눌러 주는 스크림 — 검정 알파 토큰만 쓴다 */
+  .dusk__veil {
+    @apply absolute inset-0 pointer-events-none;
 
-.dusk__body {
-  @apply relative pt-[16rem] pb-[calc(var(--oreum-h)+2.4rem)] laptop:pb-[calc(var(--oreum-h)+4rem)];
-}
+    background: linear-gradient(0deg, var(--color-alpha-black-75) 0%, transparent 70%);
+  }
 
-.dusk__title {
-  @apply max-w-[16em] mb-[2.4rem];
-}
+  .dusk__body {
+    @apply relative pt-[16rem] pb-[calc(var(--oreum-h)+2.4rem)] laptop:pb-[calc(var(--oreum-h)+4rem)];
+  }
 
-.dusk__more {
-  @apply inline-flex items-center gap-[0.4rem] min-h-[4.4rem] font-bold text-[var(--color-gray-0)] [text-underline-offset:0.35em];
-}
+  .dusk__title {
+    @apply max-w-[16em] mb-[2.4rem];
+  }
 
-.dusk__more:visited {
-  @apply text-[var(--color-gray-0)];
-}
+  .dusk__more {
+    @apply inline-flex items-center gap-[0.4rem] min-h-[4.4rem] font-bold text-[var(--color-gray-0)] [text-underline-offset:0.35em];
+  }
 
-.dusk__more:hover {
-  @apply text-[var(--color-point-30)];
+  .dusk__more:visited {
+    @apply text-[var(--color-gray-0)];
+  }
+
+  .dusk__more:hover {
+    @apply text-[var(--color-point-30)];
+  }
 }

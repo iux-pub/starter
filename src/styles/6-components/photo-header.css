@@ -8,43 +8,46 @@
  *   로고는 어디서나 그림이다(§5-2). 사진 위 반전 로고는 브랜드 링크 안에 <img class="photo-header__inverse" …>를 하나 더 두면
  *   사진 위에서만 보이고 원래 로고(.photo-header__logo)는 숨는다. 반전 로고가 재료에 없으면 로고 SVG의 글자 경로만 흰색으로 바꾼
  *   시안용 반전본을 만들고 교체 목록에 적는다. 색을 필터로 뒤집지 않는다.
- * 레이어 밖에 둔다 — header.css(components 레이어)보다 뒤에서 조정한다.
+ * @layer components 안에 둔다 — 카탈로그 부품보다 뒤에 불러와 같은 레이어에서 덮어쓰고, 5-objects(components.objects 하위 레이어)보다 위라 섹션 여백·면 색도 덮어쓴다(2026-11-30 레이어 정리 — 전에는 5-objects가 레이어 밖이라 이 파일도 밖에 두었다).
  */
-.photo-header {
-  @apply [transition:background-color_0.2s_ease,border-color_0.2s_ease];
-}
 
-.photo-header[data-on-photo] {
-  --color-bg: transparent;
-  --color-text: var(--color-gray-0);
-  --color-primary: var(--color-primary-20);
-  --color-border-light: transparent;
-  --color-border-control: var(--color-gray-0);
-  --color-border-primary: var(--color-gray-0);
-  --color-text-disabled: var(--color-gray-20);
-  --color-button-text-fill-hover: var(--color-alpha-black-50);
-  --color-button-text-fill-pressed: var(--color-alpha-black-75);
+@layer components {
+  .photo-header {
+    @apply [transition:background-color_0.2s_ease,border-color_0.2s_ease];
+  }
 
-  /* 통합검색의 보조 단추(btn--secondary) — 사진 위에서는 흰 선 단추(바탕 투명). 밝은 바탕 그대로면 흰 상자로 튄다 */
-  --color-text-primary: var(--color-gray-0);
-  --color-button-secondary-fill: transparent;
-  --color-button-secondary-fill-hover: var(--color-alpha-black-50);
-  --color-button-secondary-fill-pressed: var(--color-alpha-black-75);
-  --color-button-secondary-border: var(--color-gray-0);
-}
+  .photo-header[data-on-photo] {
+    --color-bg: transparent;
+    --color-text: var(--color-gray-0);
+    --color-primary: var(--color-primary-20);
+    --color-border-light: transparent;
+    --color-border-control: var(--color-gray-0);
+    --color-border-primary: var(--color-gray-0);
+    --color-text-disabled: var(--color-gray-20);
+    --color-button-text-fill-hover: var(--color-alpha-black-50);
+    --color-button-text-fill-pressed: var(--color-alpha-black-75);
 
-.photo-header__inverse {
-  @apply hidden;
-}
+    /* 통합검색의 보조 단추(btn--secondary) — 사진 위에서는 흰 선 단추(바탕 투명). 밝은 바탕 그대로면 흰 상자로 튄다 */
+    --color-text-primary: var(--color-gray-0);
+    --color-button-secondary-fill: transparent;
+    --color-button-secondary-fill-hover: var(--color-alpha-black-50);
+    --color-button-secondary-fill-pressed: var(--color-alpha-black-75);
+    --color-button-secondary-border: var(--color-gray-0);
+  }
 
-.photo-header[data-on-photo] .photo-header__inverse {
-  @apply block;
-}
+  .photo-header__inverse {
+    @apply hidden;
+  }
 
-.photo-header[data-on-photo] .photo-header__logo {
-  @apply hidden;
-}
+  .photo-header[data-on-photo] .photo-header__inverse {
+    @apply block;
+  }
 
-.photo-header[data-on-photo] .site-header__search-input::placeholder {
-  @apply text-[var(--color-gray-20)];
+  .photo-header[data-on-photo] .photo-header__logo {
+    @apply hidden;
+  }
+
+  .photo-header[data-on-photo] .site-header__search-input::placeholder {
+    @apply text-[var(--color-gray-20)];
+  }
 }

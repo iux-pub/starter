@@ -12,35 +12,38 @@
  *   </section>
  *   --cover-overlap: 바로 아래 블록(task-index)이 걸쳐 올라오는 높이. 걸치는 블록이 없으면
  *   section에 style="--cover-overlap: 0rem"을 준다.
- * 레이어 밖에 둔다 — section.css(5-objects)의 섹션 여백과 같은 층에서 조정한다.
+ * @layer components 안에 둔다 — 카탈로그 부품보다 뒤에 불러와 같은 레이어에서 덮어쓰고, 5-objects(components.objects 하위 레이어)보다 위라 섹션 여백·면 색도 덮어쓴다(2026-11-30 레이어 정리 — 전에는 5-objects가 레이어 밖이라 이 파일도 밖에 두었다).
  */
-.cover {
-  --cover-overlap: 8rem;
 
-  @apply relative p-0 bg-[var(--color-primary-90)];
-}
+@layer components {
+  .cover {
+    --cover-overlap: 8rem;
 
-.cover__media {
-  @apply m-0 h-[26rem] overflow-hidden tablet:h-[36rem] laptop:absolute laptop:inset-y-0 laptop:end-0 laptop:h-auto laptop:w-[58.333%];
-}
+    @apply relative p-0 bg-[var(--color-primary-90)];
+  }
 
-.cover__img {
-  @apply block w-full h-full object-cover [object-position:60%_50%];
-}
+  .cover__media {
+    @apply m-0 h-[26rem] overflow-hidden tablet:h-[36rem] laptop:absolute laptop:inset-y-0 laptop:end-0 laptop:h-auto laptop:w-[58.333%];
+  }
 
-.cover__body {
-  @apply relative flex flex-col justify-center gap-[2.4rem] pt-[4rem] pb-[calc(4rem+var(--cover-overlap))] tablet:pt-[5.6rem] laptop:min-h-[76rem] laptop:pt-[6.4rem] laptop:pb-[calc(8rem+var(--cover-overlap))];
-}
+  .cover__img {
+    @apply block w-full h-full object-cover [object-position:60%_50%];
+  }
 
-/* KRDS display-large(mobile 4.4 / pc 6rem) · 행간 150% · 자간 0.1rem */
-.cover__title {
-  @apply m-0 max-w-[6em] [font-family:var(--font-heading)] text-[4.4rem] font-semibold leading-[1.5] tracking-[0.1rem] text-[var(--color-gray-0)] [word-break:keep-all] tablet:text-[6rem];
-}
+  .cover__body {
+    @apply relative flex flex-col justify-center gap-[2.4rem] pt-[4rem] pb-[calc(4rem+var(--cover-overlap))] tablet:pt-[5.6rem] laptop:min-h-[76rem] laptop:pt-[6.4rem] laptop:pb-[calc(8rem+var(--cover-overlap))];
+  }
 
-.cover__lead {
-  @apply m-0 max-w-[16em] text-[1.9rem] leading-[1.7] text-[var(--color-primary-20)] [word-break:keep-all];
-}
+  /* KRDS display-large(mobile 4.4 / pc 6rem) · 행간 150% · 자간 0.1rem */
+  .cover__title {
+    @apply m-0 max-w-[6em] [font-family:var(--font-heading)] text-[4.4rem] font-semibold leading-[1.5] tracking-[0.1rem] text-[var(--color-gray-0)] [word-break:keep-all] tablet:text-[6rem];
+  }
 
-.cover__actions {
-  @apply flex mt-[0.8rem];
+  .cover__lead {
+    @apply m-0 max-w-[16em] text-[1.9rem] leading-[1.7] text-[var(--color-primary-20)] [word-break:keep-all];
+  }
+
+  .cover__actions {
+    @apply flex mt-[0.8rem];
+  }
 }

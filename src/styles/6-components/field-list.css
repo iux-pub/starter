@@ -16,50 +16,53 @@
  *       </div>
  *     </div>
  *   </section>
- * 레이어 밖에 둔다 — section.css(5-objects)와 같은 층에서 면 색을 입힌다.
+ * @layer components 안에 둔다 — 카탈로그 부품보다 뒤에 불러와 같은 레이어에서 덮어쓰고, 5-objects(components.objects 하위 레이어)보다 위라 섹션 여백·면 색도 덮어쓴다(2026-11-30 레이어 정리 — 전에는 5-objects가 레이어 밖이라 이 파일도 밖에 두었다).
  */
-.field-list {
-  @apply bg-[var(--color-primary-5)];
-}
 
-/* KRDS heading-xlarge(mobile 2.8 / pc 4rem) */
-.field-list__title {
-  @apply m-0 mb-[4rem] max-w-[13em] [font-family:var(--font-heading)] text-[2.8rem] font-semibold leading-[1.5] tracking-[0.1rem] text-[var(--color-primary-80)] [word-break:keep-all] tablet:text-[4rem] laptop:mb-[5.6rem];
-}
+@layer components {
+  .field-list {
+    @apply bg-[var(--color-primary-5)];
+  }
 
-.field-list__grid {
-  @apply grid gap-[3.2rem] laptop:gap-[6.4rem] laptop:[grid-template-columns:minmax(0,5fr)_minmax(0,7fr)];
-}
+  /* KRDS heading-xlarge(mobile 2.8 / pc 4rem) */
+  .field-list__title {
+    @apply m-0 mb-[4rem] max-w-[13em] [font-family:var(--font-heading)] text-[2.8rem] font-semibold leading-[1.5] tracking-[0.1rem] text-[var(--color-primary-80)] [word-break:keep-all] tablet:text-[4rem] laptop:mb-[5.6rem];
+  }
 
-.field-list__media {
-  @apply m-0 overflow-hidden laptop:sticky laptop:top-[10.4rem] laptop:self-start;
-}
+  .field-list__grid {
+    @apply grid gap-[3.2rem] laptop:gap-[6.4rem] laptop:[grid-template-columns:minmax(0,5fr)_minmax(0,7fr)];
+  }
 
-.field-list__img {
-  @apply block w-full object-cover [aspect-ratio:4/3] laptop:[aspect-ratio:4/5];
-}
+  .field-list__media {
+    @apply m-0 overflow-hidden laptop:sticky laptop:top-[10.4rem] laptop:self-start;
+  }
 
-.field-list__body {
-  @apply min-w-0;
-}
+  .field-list__img {
+    @apply block w-full object-cover [aspect-ratio:4/3] laptop:[aspect-ratio:4/5];
+  }
 
-.field-list__list {
-  @apply list-none m-0 p-0 border-b border-[var(--color-primary-20)];
-}
+  .field-list__body {
+    @apply min-w-0;
+  }
 
-.field-list__item {
-  @apply grid gap-y-[0.8rem] gap-x-[3.2rem] py-[2.4rem] border-t border-[var(--color-primary-20)] tablet:[grid-template-columns:minmax(0,5fr)_minmax(0,7fr)];
-}
+  .field-list__list {
+    @apply list-none m-0 p-0 border-b border-[var(--color-primary-20)];
+  }
 
-/* KRDS heading-medium(mobile 2.2 / pc 2.4rem) */
-.field-list__name {
-  @apply m-0 text-[2.2rem] font-bold leading-[1.5] text-[var(--color-primary-80)] [word-break:keep-all] tablet:text-[2.4rem];
-}
+  .field-list__item {
+    @apply grid gap-y-[0.8rem] gap-x-[3.2rem] py-[2.4rem] border-t border-[var(--color-primary-20)] tablet:[grid-template-columns:minmax(0,5fr)_minmax(0,7fr)];
+  }
 
-.field-list__work {
-  @apply list-none m-0 p-0 text-[1.7rem] leading-[1.7] text-[var(--color-text-subtle)] [word-break:keep-all];
-}
+  /* KRDS heading-medium(mobile 2.2 / pc 2.4rem) */
+  .field-list__name {
+    @apply m-0 text-[2.2rem] font-bold leading-[1.5] text-[var(--color-primary-80)] [word-break:keep-all] tablet:text-[2.4rem];
+  }
 
-.field-list__more {
-  @apply m-0 mt-[3.2rem];
+  .field-list__work {
+    @apply list-none m-0 p-0 text-[1.7rem] leading-[1.7] text-[var(--color-text-subtle)] [word-break:keep-all];
+  }
+
+  .field-list__more {
+    @apply m-0 mt-[3.2rem];
+  }
 }

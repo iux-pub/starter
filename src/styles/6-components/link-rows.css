@@ -12,37 +12,40 @@
  *       </div>
  *     </dl>
  *   </div>
- * 레이어 밖에 둔다 — inverse-surface와 같은 층.
+ * @layer components 안에 둔다 — 카탈로그 부품보다 뒤에 불러와 같은 레이어에서 덮어쓰고, 5-objects(components.objects 하위 레이어)보다 위라 섹션 여백·면 색도 덮어쓴다(2026-11-30 레이어 정리 — 전에는 5-objects가 레이어 밖이라 이 파일도 밖에 두었다).
  */
-.link-rows {
-  @apply grid gap-[3.2rem] laptop:gap-[6.4rem] laptop:[grid-template-columns:minmax(0,5fr)_minmax(0,7fr)];
-}
 
-/* KRDS heading-large(mobile 2.4 / pc 3.2rem) */
-.link-rows__title {
-  @apply m-0 max-w-[11em] [font-family:var(--font-heading)] text-[2.4rem] font-semibold leading-[1.5] tracking-[0.1rem] text-[var(--color-text-bolder)] [word-break:keep-all] tablet:text-[3.2rem];
-}
+@layer components {
+  .link-rows {
+    @apply grid gap-[3.2rem] laptop:gap-[6.4rem] laptop:[grid-template-columns:minmax(0,5fr)_minmax(0,7fr)];
+  }
 
-.link-rows__list {
-  @apply m-0 min-w-0 border-b border-[var(--color-border)];
-}
+  /* KRDS heading-large(mobile 2.4 / pc 3.2rem) */
+  .link-rows__title {
+    @apply m-0 max-w-[11em] [font-family:var(--font-heading)] text-[2.4rem] font-semibold leading-[1.5] tracking-[0.1rem] text-[var(--color-text-bolder)] [word-break:keep-all] tablet:text-[3.2rem];
+  }
 
-.link-rows__row {
-  @apply grid gap-y-[0.8rem] gap-x-[2.4rem] py-[2rem] border-t border-[var(--color-border)] tablet:[grid-template-columns:10rem_minmax(0,1fr)];
-}
+  .link-rows__list {
+    @apply m-0 min-w-0 border-b border-[var(--color-border)];
+  }
 
-.link-rows__group {
-  @apply m-0 text-[1.5rem] font-bold leading-[1.7] text-[var(--color-text-subtle)] [word-break:keep-all] tablet:pt-[0.8rem];
-}
+  .link-rows__row {
+    @apply grid gap-y-[0.8rem] gap-x-[2.4rem] py-[2rem] border-t border-[var(--color-border)] tablet:[grid-template-columns:10rem_minmax(0,1fr)];
+  }
 
-.link-rows__links {
-  @apply flex flex-wrap gap-x-[3.2rem] gap-y-[0.4rem] m-0;
-}
+  .link-rows__group {
+    @apply m-0 text-[1.5rem] font-bold leading-[1.7] text-[var(--color-text-subtle)] [word-break:keep-all] tablet:pt-[0.8rem];
+  }
 
-.link-rows__link {
-  @apply inline-flex items-center min-h-[4.4rem] text-[1.9rem] font-bold leading-[1.5] text-[var(--color-text)] no-underline [word-break:keep-all] [text-underline-offset:0.4rem] hover:underline hover:text-[var(--color-link-hover)];
-}
+  .link-rows__links {
+    @apply flex flex-wrap gap-x-[3.2rem] gap-y-[0.4rem] m-0;
+  }
 
-.link-rows__link:visited {
-  @apply text-[var(--color-text)];
+  .link-rows__link {
+    @apply inline-flex items-center min-h-[4.4rem] text-[1.9rem] font-bold leading-[1.5] text-[var(--color-text)] no-underline [word-break:keep-all] [text-underline-offset:0.4rem] hover:underline hover:text-[var(--color-link-hover)];
+  }
+
+  .link-rows__link:visited {
+    @apply text-[var(--color-text)];
+  }
 }

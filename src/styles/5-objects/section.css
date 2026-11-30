@@ -12,10 +12,12 @@
  *   오너가 12회차에 「섹션간 여백 아직도 좁아보인다」고 지적했다.
  */
 
-.section {
-  @apply py-[4rem] laptop:py-[8rem];
-}
+@layer components.objects {
+  .section {
+    @apply py-[4rem] laptop:py-[8rem];
+  }
 
-[data-density="compact"] .section {
-  @apply py-[2.4rem] laptop:py-[4rem];
+  [data-density="compact"] .section {
+    @apply py-[2.4rem] laptop:py-[4rem];
+  }
 }

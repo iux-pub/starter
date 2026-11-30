@@ -6,26 +6,29 @@
  *   <section class="section section--intro inverse-surface">…</section>
  *   <div class="inverse-surface" style="--surface: var(--color-gray-90)">…</div>
  * 근거: design-intelligence.md §5-2 「짙은 면이 시작되면 그 안의 부품도 바꾼다」
- * 레이어 밖에 둔다 — 블록 카탈로그(cover·link-rows)의 면 색과 같은 층에서 겨룬다.
+ * @layer components 안에 둔다 — 카탈로그 부품보다 뒤에 불러와 같은 레이어에서 덮어쓰고, 5-objects(components.objects 하위 레이어)보다 위라 섹션 여백·면 색도 덮어쓴다(2026-11-30 레이어 정리 — 전에는 5-objects가 레이어 밖이라 이 파일도 밖에 두었다).
  */
-.inverse-surface {
-  --color-text: var(--color-gray-0);
-  --color-text-bolder: var(--color-gray-0);
-  --color-text-subtle: var(--color-primary-10);
-  --color-text-primary: var(--color-primary-20);
-  --color-text-inverse: var(--color-primary-90);
-  --color-primary: var(--color-primary-20);
-  --color-link: var(--color-gray-0);
-  --color-link-hover: var(--color-primary-20);
-  --color-link-pressed: var(--color-primary-10);
-  --color-link-visited: var(--color-gray-0);
-  --color-point: var(--color-point-30);
-  --color-border: var(--color-primary-60);
-  --color-border-light: var(--color-primary-70);
-  --color-border-primary: var(--color-primary-20);
-  --color-button-primary-fill: var(--color-gray-0);
-  --color-button-primary-fill-hover: var(--color-primary-10);
-  --color-button-primary-fill-pressed: var(--color-primary-20);
 
-  @apply bg-[var(--surface,var(--color-primary-80))] text-[var(--color-text)];
+@layer components {
+  .inverse-surface {
+    --color-text: var(--color-gray-0);
+    --color-text-bolder: var(--color-gray-0);
+    --color-text-subtle: var(--color-primary-10);
+    --color-text-primary: var(--color-primary-20);
+    --color-text-inverse: var(--color-primary-90);
+    --color-primary: var(--color-primary-20);
+    --color-link: var(--color-gray-0);
+    --color-link-hover: var(--color-primary-20);
+    --color-link-pressed: var(--color-primary-10);
+    --color-link-visited: var(--color-gray-0);
+    --color-point: var(--color-point-30);
+    --color-border: var(--color-primary-60);
+    --color-border-light: var(--color-primary-70);
+    --color-border-primary: var(--color-primary-20);
+    --color-button-primary-fill: var(--color-gray-0);
+    --color-button-primary-fill-hover: var(--color-primary-10);
+    --color-button-primary-fill-pressed: var(--color-primary-20);
+
+    @apply bg-[var(--surface,var(--color-primary-80))] text-[var(--color-text)];
+  }
 }
