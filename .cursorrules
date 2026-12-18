@@ -1,4 +1,4 @@
-이 프로젝트는 INFOMIND UX Starter 기반이다. 작업 시작 시 `AGENTS.md`, `CLAUDE.md`, `.claude/skills/info-design/SKILL.md`를 읽고 그 컨트랙트를 따른다.
+이 프로젝트는 INFOMIND UX Starter 기반이다. 작업 시작 시 `AGENTS.md`를 읽고 그 컨트랙트를 따른다. 기준 문서는 infoUX MCP(`get_workflow`·`get_reference`)가 준다.
 
 핵심:
 - UI 생성 전 사이트 유형을 먼저 판정한다.
@@ -8,6 +8,6 @@
 - BEM 명명은 5-objects · 6-components 레이어에서 적용한다.
 - 기본 구조는 `header > .container`, `main > section > .container`, `footer > .container`.
 - 인터랙티브 위젯은 WAI-ARIA 1.2 패턴 필수.
-- 작업 후 `npm run check` 통과 필수. 하네스가 없는 외부 프로젝트에서는 기존 lint/build/test 명령을 찾고, 없으면 raw 색상, `:has()`, focus, BEM, 상태 클래스, 시맨틱 HTML, alt/label/ARIA, 모바일 44px 터치 영역을 에이전트가 직접 점검한다.
+- 작업 후 `npm run check`의 오류를 없앤다. 하네스가 없는 외부 프로젝트에서는 기존 lint/build/test 명령을 찾고, 없으면 raw 색상, `:has()`, focus, BEM, 상태 클래스, 시맨틱 HTML, alt/label/ARIA, 모바일 44px 터치 영역을 에이전트가 직접 점검한다.
 
-위반 발견 시 즉시 작업 중단 + 사용자에게 보고.
+검사의 오류는 고친다. 고칠 수 없으면 사용자에게 알린다. 경고는 작업을 막지 않는다. 「취향」 표시가 붙은 경고(섹션 구성·장식·모양·카피 톤)는 사람이 판단한다.

@@ -1,6 +1,6 @@
 # HTML Snippet Scope
 
-1. 작업 전 `contracts/task-contract.md` 판단을 완료한다.
+1. 사이트 유형과 페이지 유형을 먼저 정한다(`contracts/task-contract.md`).
 2. `references/krds-components.md`에서 기존 컴포넌트를 먼저 찾는다.
 3. root 태그, ARIA, 키보드는 `references/html-semantics.md`를 따른다.
 4. 페이지 예시는 `contracts/html-page-contract.json`의 shell과 section 구조를 따른다.

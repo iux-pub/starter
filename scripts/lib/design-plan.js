@@ -1,7 +1,8 @@
 // 디자인 기록(docs/design-plan.md) 판독 — CT-04
 //   메인 페이지(infoux.json pageTypes에 main)가 있는 프로젝트는 references/design-intelligence.md 절차(자유 생성 →
 //   바닥 교정 → 사람 판정)를 밟고 contracts/design-plan.md 서식으로 기록을 남긴다. 화면 품질은 사람이 본다.
-//   여기서는 (1) 네 제목 (2) 서식 자리값(<…>)이 남지 않았는가 (3) 사람 판정 — 납품 게이트에서는 「승인」 만 본다.
+//   납품을 막는 것은 사람 판정 하나다 — 마지막 「판정:」 줄이 「승인」이어야 한다.
+//   네 제목, 서식 자리값(<…>), 「재료」의 정보 등급 줄, 디자이너 수정본 줄은 알리기만 한다(경고).
 //   모델 평가자의 결함 문항·짝 비교는 더는 납품 조건이 아니다(선택 도구로만 남는다).
 // 결과 항목: { severity: 'error'|'warn', message }
 
@@ -54,35 +55,50 @@ function splitSections(text) {
   return out
 }
 
+// 칸 본문에서 「- 이름: 값」 줄의 값. 없거나 비면 ''
+function lineValue(body, name) {
+  const m = String(body).match(new RegExp(`^\\s*[-*]?\\s*${name}\\s*[:：][ \\t]*(.*)$`, 'm'))
+  return m ? m[1].trim() : ''
+}
+
 const PLACEHOLDER = /<(?![a-z][a-z0-9-]*\s*\/?>)[^<>\n]{1,60}>/g
 
 function checkDesignPlan(text, { release = false } = {}) {
   const out = []
-  const level = release ? 'error' : 'warn'
+  // 납품을 막는 것은 사람 판정 하나다. 나머지 칸·줄·자리값은 알리기만 한다
+  const gate = release ? 'error' : 'warn'
+  const note = 'warn'
   const sections = splitSections(text)
 
   for (const s of SECTIONS) {
-    if (!(s in sections)) out.push({ severity: level, message: `「## ${s}」 칸이 없다 — contracts/design-plan.md 서식의 네 칸을 모두 둔다.` })
+    if (!(s in sections)) out.push({ severity: s === '사람 판정' ? gate : note, message: `「## ${s}」 칸이 없다 — contracts/design-plan.md 서식의 네 칸을 모두 둔다.` })
   }
   for (const s of ['브리프', '재료']) {
-    if (s in sections && !sections[s].trim()) out.push({ severity: level, message: `「## ${s}」 칸이 비어 있다.` })
+    if (s in sections && !sections[s].trim()) out.push({ severity: note, message: `「## ${s}」 칸이 비어 있다.` })
+  }
+
+  // 정보 등급 — 외부 AI에 넣은 자료의 등급과 발주처 승인(design-intelligence §1-1)
+  if ('재료' in sections && sections['재료'].trim() && !lineValue(sections['재료'], '정보 등급')) {
+    out.push({ severity: note, message: '「## 재료」에 「정보 등급: …」 줄이 없다 — 외부 AI에 넣은 자료가 공개(O) 자료뿐인지, 민감(S)이 있으면 발주처 승인 일자·담당자를 적는다(design-intelligence §1-1).' })
   }
 
   // 코드 펜스·인라인 코드 밖의 자리값만 본다
   const prose = String(text).replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '')
   const left = [...new Set((prose.match(PLACEHOLDER) || []).map(s => s.trim()))]
-  if (left.length) out.push({ severity: level, message: `서식 자리값이 남아 있다 — ${left.slice(0, 5).join(' ')}${left.length > 5 ? ` 외 ${left.length - 5}개` : ''}` })
+  if (left.length) out.push({ severity: note, message: `서식 자리값이 남아 있다 — ${left.slice(0, 5).join(' ')}${left.length > 5 ? ` 외 ${left.length - 5}개` : ''}` })
 
   // 사람 판정 — 칸 안의 마지막 「판정: …」 줄
   if ('사람 판정' in sections) {
     const lines = [...sections['사람 판정'].matchAll(/^\s*[-*]?\s*판정\s*[:：]\s*(.*)$/gm)].map(m => m[1].trim())
     const human = lines.length ? lines[lines.length - 1] : null
     if (human === null) {
-      out.push({ severity: level, message: '「## 사람 판정」에 「판정: …」 줄이 없다 — 운영자·발주자의 「승인」「불통과」와 사유 원문을 적고, 아직이면 「대기」라고 적는다(design-intelligence §1-5).' })
+      out.push({ severity: gate, message: '「## 사람 판정」에 「판정: …」 줄이 없다 — 운영자·발주자의 「승인」「불통과」와 사유 원문을 적고, 아직이면 「대기」라고 적는다(design-intelligence §1-5).' })
     } else if (/^(불통과|반려|거절)/.test(human)) {
-      out.push({ severity: level, message: '사람 판정이 불통과다 — 사유 원문을 보고 디자이너 수정이나 다시 생성으로 간다(design-intelligence §1-5).' })
-    } else if (!/^승인/.test(human) && release) {
-      out.push({ severity: 'error', message: `사람 판정이 비어 있다(「${human || '빈 칸'}」) — 납품에는 운영자·발주자의 「승인」과 사유 원문이 있어야 한다(design-intelligence §1-5).` })
+      out.push({ severity: gate, message: '사람 판정이 불통과다 — 사유 원문을 보고 디자이너 수정이나 다시 생성으로 간다(design-intelligence §1-5).' })
+    } else if (!/^승인/.test(human)) {
+      if (release) out.push({ severity: 'error', message: `사람 판정이 비어 있다(「${human || '빈 칸'}」) — 납품에는 운영자·발주자의 「승인」과 사유 원문이 있어야 한다(design-intelligence §1-5).` })
+    } else if (!lineValue(sections['사람 판정'], '디자이너 수정본')) {
+      out.push({ severity: note, message: '승인됐는데 「디자이너 수정본: …」 줄이 없다 — 생성 결과는 디자이너 수정의 출발점이다. 수정본 경로를 적어 둔다(design-intelligence §1-5).' })
     }
   }
   return out

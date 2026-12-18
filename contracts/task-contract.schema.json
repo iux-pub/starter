@@ -7,11 +7,7 @@
   "additionalProperties": false,
   "required": [
     "profile",
-    "primaryTask",
-    "pagePattern",
-    "reuse",
-    "interactive",
-    "exceptions"
+    "primaryTask"
   ],
   "properties": {
     "profile": {
@@ -102,11 +98,23 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "variance": { "type": "integer", "minimum": 1, "maximum": 10 },
-        "motion": { "type": "integer", "minimum": 1, "maximum": 6 },
-        "density": { "type": "integer", "minimum": 1, "maximum": 10 }
+        "variance": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "motion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "density": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        }
       },
-      "description": "디자인 다이얼(references/design-intelligence.md §9). 표현 등급 안에서 배치 변화도·장식 모션·밀도의 위치를 1~10으로 적는다. 등급별 상한은 같은 문서 표가 정한다. motion 7 이상은 쓰지 않는다."
+      "description": "디자인 다이얼. 서브·게시판·폼에서 표현 등급 안의 배치 변화(variance)·밀도(density)·모션(motion) 정도. 메인·랜딩 생성의 상한으로 쓰지 않는다(references/design-intelligence.md §1-3)."
     },
     "contentSources": {
       "type": "array",

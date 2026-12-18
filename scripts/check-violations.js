@@ -14,6 +14,13 @@ const fs = require('fs')
 const path = require('path')
 const { loadTokenSource } = require('./lib/token-source')
 const { buildTokensCss } = require('./lib/build-tokens-css')
+// 규칙 등급 — 취향 규칙은 경고로 낮춘다. 없으면(오래된 파생 프로젝트) 낮추지 않는다
+let isTaste = () => false
+try {
+  isTaste = require('./lib/rule-tier').isTaste
+} catch {
+  // lib/rule-tier.js가 없는 저장소 — 옛 동작 그대로
+}
 // 시각 서명(R-01 색 확장·R-34 장식 효과·R-36 이모지·R-37 기본 스케일) — 없으면(오래된 파생 프로젝트) 이 검사만 건너뛴다
 let VISUAL = null
 try {
@@ -149,6 +156,8 @@ function blockExcepted(file, line, msg) {
 }
 
 function error(file, line, msg, code) {
+  // 취향 규칙은 알리기만 한다 — 오류로 막지 않는다(lib/rule-tier.js)
+  if (isTaste(msg)) return warn(file, line, msg, code)
   if (blockExcepted(file, line, msg)) return
   const loc = line ? `${file}:${line}` : file
   console.error(`${RED}[ERROR]${RESET} ${loc}\n  ${msg}${code ? `\n  ${DIM}${code}${RESET}` : ''}`)
@@ -158,7 +167,9 @@ function error(file, line, msg, code) {
 function warn(file, line, msg, code) {
   if (blockExcepted(file, line, msg)) return
   const loc = line ? `${file}:${line}` : file
-  console.warn(`${YELLOW}[WARN]${RESET}  ${loc}\n  ${msg}${code ? `\n  ${DIM}${code}${RESET}` : ''}`)
+  // 취향 규칙은 표시를 붙인다 — 오류와 함께 나와도 고칠 것과 사람이 볼 것이 갈린다
+  const label = isTaste(msg) ? '[WARN·취향]' : '[WARN]'
+  console.warn(`${YELLOW}${label}${RESET}  ${loc}\n  ${msg}${code ? `\n  ${DIM}${code}${RESET}` : ''}`)
   warnCount++
 }
 

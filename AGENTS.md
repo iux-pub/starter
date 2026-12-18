@@ -1,56 +1,38 @@
-# AGENTS.md — INFOMIND UX Starter
+# AGENTS.md — infoUX 스타터
 
-이 프로젝트에서 UI, CSS, HTML, 접근성 작업을 할 때는 `CLAUDE.md`와 infoUX MCP(`npx -y @infomind-ux/infoux-mcp`)의 `get_contract()`를 기준으로 한다.
+> 이 프로젝트에서 UI·CSS·HTML 작업을 하는 모든 AI 코딩 에이전트가 따르는 계약이다. Claude Code는 `CLAUDE.md`가 이 파일을 불러온다.
+> 기준 문서는 infoUX MCP(`npx -y @infomind-ux/infoux-mcp`)가 준다. 붙어 있지 않으면 `claude mcp add infoux -- npx -y @infomind-ux/infoux-mcp`로 붙인다(Codex·Cursor도 같은 명령을 각자 설정에 넣는다).
 
-## 예방형 작업 순서
+## 작업 순서
 
-1. `contracts/task-contract.md` 형식으로 사이트 유형, 핵심 과업, 페이지 패턴, 재사용 컴포넌트, 인터랙티브 위젯과 예외를 먼저 선언한다.
-2. MCP `get_workflow`로 작업에 맞는 절차를 확인한다.
-3. 수정 파일과 가장 가까운 `AGENTS.md`를 읽는다.
-4. 기존 컴포넌트와 승인 패턴을 조합해 구현한다.
-5. 검사는 설계를 대신하지 않는 마지막 안전망으로 실행한다.
+1. 사이트 유형(일반사이트·공공서비스·공공기관·CMS·관리자·커머스·예약), 핵심 과업, 페이지 유형을 정한다. 형식은 `contracts/task-contract.md`다. `infoux.json`에 `profile`·`pageTypes`가 있으면 그것이 선언이다. 단순 수정은 응답에 한 줄로 밝힌다. 정하지 못한 것은 가정을 밝히고 진행한다.
+2. MCP `get_workflow`로 작업에 맞는 절차를 읽는다.
+3. 고치는 파일과 가장 가까운 `AGENTS.md`를 읽는다(`src/styles/`, `src/snippets/`, `tokens/`).
+4. 기존 컴포넌트와 스니펫을 먼저 찾아 쓴다(MCP `list_components`, `src/snippets/`).
+5. `npm run check`와 `npm run lint:css`를 돌린다.
 
-Task Contract의 필수 판단이 비어 있으면 UI 구현을 시작하지 않는다.
+메인·랜딩 페이지는 MCP `get_reference("design-intelligence")`를 따른다. 브리프와 실제 재료로 자유롭게 디자인하고, 오류만 좁게 고치고, 사람이 판정한다. 납품 검사(`npm run check:release`)는 `docs/design-plan.md`의 사람 판정 「승인」을 본다.
 
-## 작업 전 판단
+## 오류와 경고
 
-- 화면을 만들기 전에 사이트 유형을 먼저 판정한다: 일반사이트, 공공서비스, 공공기관, CMS·관리자, 커머스·예약.
-- 정부 상징, 공식 배너, 운영기관 식별자, 공공 푸터 링크는 적용 대상이 확인된 경우에만 생성한다.
-- 일반사이트, CMS·관리자, 커머스·예약 프로젝트에서는 KRDS의 접근성, 시맨틱 구조, 컴포넌트 패턴을 참고하되 정부 아이덴티티 요소는 만들지 않는다.
+- **오류**는 정답이 있는 것이다 — 접근성, 법령, KRDS 필수, 빌드를 깨는 것. 고친다. 요구사항을 바꾸지 않고는 고칠 수 없으면 사용자에게 알린다.
+- **경고**는 작업·커밋·납품을 막지 않는다. 두 가지다. 「취향」 표시가 붙은 경고(섹션 구성, 장식, 모양, 카피 톤)는 사람이 판단할 것이다 — 맥락에 맞으면 그대로 두고, 메인·랜딩에서는 고치지 않고 사람 판정에 넘긴다. 표시가 없는 경고(모션 최소화, alt 품질, 과업 진입 등)는 좁게 고치는 쪽이 기본이다.
+- 멈추고 묻는 경우는 둘이다 — 오류를 요구사항을 바꾸지 않고는 고칠 수 없을 때, 외부 AI에 넣을 자료에 비공개 표시나 개인정보가 있는데 발주처 승인이 확인되지 않을 때.
+- 규칙끼리 부딪치면 접근성이 먼저다.
 
-## CSS/HTML 규칙
+## 항상 지키는 바닥
 
-- 색상은 `var(--color-*)` 시맨틱 토큰만 사용한다. raw hex/rgb/hsl 및 Tailwind 기본 팔레트 raw 컬러 유틸리티는 금지한다.
-- 간격, 크기, 폰트 사이즈, 반경, 그림자는 프로젝트 맥락에 맞는 CSS 값 또는 Tailwind rem 임의값을 허용한다.
-- CSS는 Tailwind v4 `@apply`와 표준 CSS nesting을 사용할 수 있다. SCSS 문법은 사용하지 않는다.
-- 반응형은 모바일 퍼스트로 작성하고 KRDS 표준형 360 / 768 / 1024 / 1280 기준만 사용한다(variant `mobile:` / `tablet:` / `laptop:` / `pc:`).
-- 단순 반응형 속성 변경은 `@apply tablet:*` / `@apply pc:*`를 우선한다.
-- 복잡한 중첩 선택자나 여러 하위 요소 동시 제어만 관련 선택자 내부 `@media`로 작성한다. 파일 하단에 `@media`를 몰아두지 않는다.
-- 5-objects, 6-components 레이어의 클래스명은 BEM을 따른다.
-- 모든 CSS 규칙은 `@layer` 안에 둔다. 우선순위는 `base`(3·4) < `components.objects`(5-objects) < `components`(6-components) < `utilities`(7·Tailwind 유틸) 순이다. 레이어 밖 규칙은 선택자 우선순위와 무관하게 모두 이기므로 쓰지 않는다.
-- 프로젝트 변형(새 modifier, 기존 블록 덮어쓰기)은 `@layer components` 안에 둔다. objects(`.hero-bleed__title`·`.section` 등)를 고치는 변형도 같다. 이렇게 두면 objects 기본값을 항상 이긴다.
-- 기본 페이지 구조는 `header > .container`, `main > section > .container`, `footer > .container` 흐름을 유지한다.
-- 컴포넌트화는 페이지 전체가 아니라 `main` 내부 section 단위로 우선 분리한다.
+- 색은 `var(--color-*)` 토큰만 쓴다. 브랜드 색은 `tokens/brand.json`에서만 바꾼다.
+- 루트 글자 크기가 62.5%다. 간격·크기·글자는 rem 값이나 Tailwind rem 임의값(`p-[2.4rem]`)으로 쓰고, Tailwind 기본 스케일(`p-4`, `text-sm`)은 쓰지 않는다. 글자는 1.3rem 아래로 내리지 않는다.
+- 페이지 골격은 건너뛰기 링크 → `header#header` → `main#main` → `footer#footer`이고, `main` 안은 `section > .container`다. 섹션마다 접근 가능한 이름을 준다.
+- 누르는 것은 `<button>`·`<a>`다. 이미지 `alt`, 폼 `<label>`, 초점 표시, 모바일 터치 영역 44px을 지킨다. 모달·탭·아코디언 같은 위젯은 필수 ARIA를 갖춘다.
+- 클래스 이름은 BEM이다(5-objects·6-components). 상태는 ARIA·`hidden` 속성으로 먼저 표현한다. CSS에 없는 클래스를 지어내지 않는다.
+- CSS 규칙은 모두 `@layer` 안에 둔다. 프로젝트 변형은 `@layer components`에 둔다. SCSS는 쓰지 않는다.
+- 실제 콘텐츠를 쓴다. 문구·연락처·링크를 지어내지 않는다. 아이콘은 카탈로그에서 가져온다.
+- 공식 배너·정부 상징·운영기관 식별자는 대상이 확인된 때만 만든다. 개인정보 수집 폼은 고지 없이 동의를 받지 않는다.
 
-## 접근성
+규칙 전문과 예시는 MCP `get_rules`에 있다.
 
-- 인터랙티브 요소는 `<button>`, `<a>`, 폼 요소 등 시맨틱 태그를 우선 사용한다.
-- 이미지 `alt`, 폼 `label`, 키보드 조작, `focus-visible`, 모바일 터치 영역 44px 이상을 확인한다.
-- modal, tab, accordion, disclosure, tooltip, carousel, calendar는 WAI-ARIA 1.2 APG 패턴을 따른다.
+## 하네스가 없는 프로젝트
 
-## 검증
-
-작업 후 가능한 범위에서 아래를 실행한다.
-
-```bash
-npm run check
-npm run lint:css
-npm run build
-```
-
-기존 개발팀 프로젝트에 이 기준만 이식되어 infoUX 하네스가 없는 경우에도 검증을 생략하지 않는다.
-
-1. 프로젝트의 `package.json`, CI 설정, README에서 기존 `lint`/`build`/`test`/`a11y` 명령을 먼저 찾아 실행한다.
-2. `npm run check` 또는 `scripts/check-*`가 없으면 변경 파일을 직접 점검한다.
-3. 직접 점검 최소 항목: raw 색상, Tailwind raw 컬러, SCSS 문법, `!important`, 핵심 CSS `:has()`, focus outline 제거, BEM 위반, 비-BEM 상태 클래스, 시각적 modifier, `div/span` 클릭, `alt`/`label`/ARIA 누락, skip link/page shell, 모바일 360px 터치 영역과 overflow.
-4. 최종 보고에는 실행한 자동 검증, 대체한 수동 검증, 남은 수동 QA 항목을 구분해 적는다.
+`npm run check`가 없는 기존 프로젝트에서는 그 프로젝트의 lint·build·test 명령을 찾아 돌린다. 없으면 바뀐 파일에서 위 바닥 항목을 직접 확인하고, 무엇을 자동으로 무엇을 손으로 봤는지 보고한다.

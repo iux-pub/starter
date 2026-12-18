@@ -13,6 +13,13 @@
 
 const fs = require('fs')
 const path = require('path')
+// 규칙 등급 — 취향 규칙은 경고로 낮춘다. 없으면(오래된 파생 프로젝트) 낮추지 않는다
+let isTaste = () => false
+try {
+  isTaste = require('./lib/rule-tier').isTaste
+} catch {
+  // lib/rule-tier.js가 없는 저장소 — 옛 동작 그대로
+}
 
 const ROOT = path.resolve(__dirname, '..')
 const SNIPPETS_DIR = path.join(ROOT, 'src/snippets')
@@ -144,16 +151,20 @@ function blockExcepted(msg, code, rule) {
 }
 
 function error(file, line, msg, code, rule) {
+  // 취향 규칙은 알리기만 한다 — 오류로 막지 않는다(lib/rule-tier.js)
+  if (isTaste(msg, rule)) return warn(file, line, msg, code, rule)
   if (blockExcepted(msg, code, rule)) return
   const loc = line ? `${file}:${line}` : file
-  console.error(`${RED}[${rule}]${RESET} ${loc}\n  ${msg}${code ? `\n  ${DIM}${code}${RESET}` : ''}`)
+  console.error(`${RED}[ERROR ${rule}]${RESET} ${loc}\n  ${msg}${code ? `\n  ${DIM}${code}${RESET}` : ''}`)
   errorCount++
 }
 
 function warn(file, line, msg, code, rule) {
   if (blockExcepted(msg, code, rule)) return
   const loc = line ? `${file}:${line}` : file
-  console.warn(`${YELLOW}[${rule}]${RESET}  ${loc}\n  ${msg}${code ? `\n  ${DIM}${code}${RESET}` : ''}`)
+  // 색만으로는 훅 출력에서 오류와 경고가 갈리지 않는다 — 글자로 적고, 취향 규칙은 표시를 붙인다
+  const label = isTaste(msg, rule) ? 'WARN·취향' : 'WARN'
+  console.warn(`${YELLOW}[${label} ${rule}]${RESET}  ${loc}\n  ${msg}${code ? `\n  ${DIM}${code}${RESET}` : ''}`)
   warnCount++
 }
 

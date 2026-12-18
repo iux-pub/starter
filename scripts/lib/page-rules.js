@@ -5,7 +5,7 @@
 //   R-41 서브 골격 — 브레드크럼·사이드 메뉴는 본문 바로가기 목적지 밖에 두고(KRDS component_03_01),
 //        main 안 첫 제목은 h1이다
 // 페이지 유형(pageType, K-16 — infoux.json pageTypes)이 선언된 페이지에만:
-//   R-40 공공 메인 — 첫 콘텐츠 2개 섹션 안에 과업 진입(경고), 마케팅 템플릿 섹션 금지(오류)
+//   R-40 공공 메인 — 첫 콘텐츠 2개 섹션 안에 과업 진입(경고), 마케팅 템플릿 섹션(경고)
 //   R-41 서브 — 3단계 이상 브레드크럼(공공 오류·그 밖 경고), 첫 섹션 비주얼 히어로 금지
 // 선언이 없으면 이 판정은 하지 않는다(경로로 유형·깊이를 추측하지 않는다).
 // ctx: { profile, pageType: { type, depth } | null }
@@ -123,7 +123,8 @@ function r40Main(root, ctx, out) {
   for (const h of els(main, x => /^h[1-3]$/.test(x.tag))) {
     const text = norm(T.textOf(h))
     const m = text.match(MARKETING_HEADING)
-    if (m) out.push({ rule: 'R-40', severity: 'error', line: h.line, message: `공공 메인에 마케팅 템플릿 섹션 "${text}" — 후기·요금 플랜·핵심 기능 묶음은 공공 메인의 과업이 아니다. 공지·서비스 바로가기로 바꾼다.`, code: text })
+    // 섹션 구성은 사람이 판단한다 — 알리기만 한다(lib/rule-tier.js의 취향 구분)
+    if (m) out.push({ rule: 'R-40', severity: 'warn', line: h.line, message: `공공 메인에 마케팅 템플릿 섹션 "${text}" — 후기·요금 플랜·핵심 기능 묶음은 공공 메인의 과업이 아니다. 공지·서비스 바로가기로 바꾼다.`, code: text })
   }
 }
 
@@ -152,7 +153,8 @@ function r41(root, ctx, out) {
     if (first) {
       const cls = first.attrs.class || ''
       if (/(?:^|\s)hero-bleed(?:\s|$)/.test(cls)) {
-        out.push({ rule: 'R-41', severity: strict || ctx.profile === 'cms-admin' ? 'error' : 'warn', line: first.line, message: '서브 페이지 첫 섹션을 비주얼 히어로(hero-bleed)로 쓰지 않는다 — hero-bleed는 메인 최상단 도입 전용이다. 타이틀 밴드와 h1로 시작한다.', code: norm(first.src || '').slice(0, 120) })
+        // 히어로 형식은 취향이다 — 공공·관리자 화면에서도 알리기만 한다
+        out.push({ rule: 'R-41', severity: 'warn', line: first.line, message: '서브 페이지 첫 섹션을 비주얼 히어로(hero-bleed)로 쓰지 않는다 — hero-bleed는 메인 최상단 도입 전용이다. 타이틀 밴드와 h1로 시작한다.', code: norm(first.src || '').slice(0, 120) })
       } else if (/(?:^|\s)(?:min-)?h-(?:screen|dvh|svh|lvh|\[\d+(?:\.\d+)?(?:vh|dvh|svh)\])(?:\s|$)|(?:^|\s)min-h-\[(?:[3-9]\d|\d{3,})(?:\.\d+)?rem\]/.test(cls)) {
         out.push({ rule: 'R-41', severity: 'warn', line: first.line, message: '서브 페이지 첫 섹션이 화면 높이만큼 크다 — 서브 비주얼은 화면 1/3 이하로 둔다.', code: norm(first.src || '').slice(0, 120) })
       }
